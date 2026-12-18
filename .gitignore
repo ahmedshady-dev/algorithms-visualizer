@@ -1,0 +1,13 @@
+# Editor and OS clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# Nothing in this project is generated: there is no build step and no
+# dependencies, so anything else that appears here probably should not be
+# committed either.
