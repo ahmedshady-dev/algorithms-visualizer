@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algorithms, drawn — sorting and pathfinding visualizer</title>
+<meta name="description" content="A sorting visualizer with five algorithms and a grid pathfinding demo with BFS and Dijkstra. Plain HTML, CSS and JavaScript, no libraries.">
+<meta name="theme-color" content="#07070a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307070a'/%3E%3Crect x='7' y='18' width='4' height='7' rx='1' fill='%233d7dff'/%3E%3Crect x='14' y='12' width='4' height='13' rx='1' fill='%233d7dff'/%3E%3Crect x='21' y='7' width='4' height='18' rx='1' fill='%233d7dff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main class="page">
+
+    <header class="masthead">
+        <p class="eyebrow"><a href="https://ahmed-shady.beacon.host">Ahmed Shady</a> <span aria-hidden="true">/</span> Project</p>
+        <h1 class="title">Algorithms, drawn</h1>
+        <p class="lede">Sorting and pathfinding, run one step at a time so you can watch what each algorithm actually does. Plain HTML, CSS and JavaScript. No libraries, no build step.</p>
+    </header>
+
+    <nav class="tabs" aria-label="Demos">
+        <button class="tab" type="button" id="tab-sort" role="tab" aria-selected="true" aria-controls="panel-sort" data-panel="panel-sort">Sorting</button>
+        <button class="tab" type="button" id="tab-path" role="tab" aria-selected="false" aria-controls="panel-path" data-panel="panel-path" tabindex="-1">Pathfinding</button>
+    </nav>
+
+    <!-- ================================ SORTING ================================ -->
+    <section class="panel" id="panel-sort" role="tabpanel" aria-labelledby="tab-sort">
+
+        <div class="stage">
+            <canvas id="sort-canvas" width="1200" height="420" aria-label="Bars being sorted"></canvas>
+        </div>
+
+        <div class="controls">
+            <label class="field">
+                <span class="field-label">Algorithm</span>
+                <select id="sort-algorithm">
+                    <option value="bubble">Bubble sort</option>
+                    <option value="insertion">Insertion sort</option>
+                    <option value="selection">Selection sort</option>
+                    <option value="merge" selected>Merge sort</option>
+                    <option value="quick">Quick sort</option>
+                </select>
+            </label>
+
+            <label class="field">
+                <span class="field-label">Items <output id="size-out">40</output></span>
+                <input type="range" id="sort-size" min="10" max="90" step="2" value="40">
+            </label>
+
+            <label class="field">
+                <span class="field-label">Speed <output id="speed-out">120 steps/s</output></span>
+                <input type="range" id="sort-speed" min="0" max="100" step="1" value="46">
+            </label>
+
+            <div class="buttons">
+                <button class="button primary" type="button" id="sort-run">Sort</button>
+                <button class="button" type="button" id="sort-shuffle">Shuffle</button>
+            </div>
+        </div>
+
+        <p class="note" id="sort-note"></p>
+
+        <dl class="stats" aria-live="off">
+            <div><dt>Comparisons</dt><dd id="stat-compares">0</dd></div>
+            <div><dt>Writes</dt><dd id="stat-writes">0</dd></div>
+            <div><dt>Status</dt><dd id="stat-status">ready</dd></div>
+        </dl>
+
+        <div class="legend">
+            <span class="key"><i class="swatch idle"></i>unsorted</span>
+            <span class="key"><i class="swatch compare"></i>comparing</span>
+            <span class="key"><i class="swatch write"></i>moving</span>
+            <span class="key"><i class="swatch sorted"></i>in place</span>
+        </div>
+
+        <details class="more">
+            <summary>How this works</summary>
+            <p>Every algorithm is a JavaScript generator: it yields one step at a time (<em>compare these two</em>, <em>swap them</em>, <em>write this value here</em>) and never touches the screen. One animation loop applies those steps to the array and repaints the bars. The same code that sorts is the code that draws, so what you see is the real algorithm and not a re-enactment.</p>
+            <p>The counters are the honest cost: comparisons and writes, counted as they happen. Speed changes how fast the steps are played, never the number of steps.</p>
+        </details>
+
+    </section>
+
+    <!-- ============================== PATHFINDING ============================== -->
+    <section class="panel" id="panel-path" role="tabpanel" aria-labelledby="tab-path" hidden>
+
+        <div class="stage grid-stage">
+            <canvas id="path-canvas" width="1200" height="660" aria-label="Grid for the pathfinding demo"></canvas>
+        </div>
+
+        <div class="controls">
+            <div class="field">
+                <span class="field-label">Draw</span>
+                <div class="segmented" role="group" aria-label="Cell type">
+                    <button class="seg" type="button" data-tool="wall" aria-pressed="true">Wall</button>
+                    <button class="seg" type="button" data-tool="rough" aria-pressed="false">Rough</button>
+                    <button class="seg" type="button" data-tool="erase" aria-pressed="false">Erase</button>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button class="button primary" type="button" id="path-bfs">Run BFS</button>
+                <button class="button primary" type="button" id="path-dijkstra">Run Dijkstra</button>
+                <button class="button" type="button" id="path-clear">Clear path</button>
+                <button class="button" type="button" id="path-reset">Reset grid</button>
+                <button class="button" type="button" id="path-random">Random walls</button>
+            </div>
+        </div>
+
+        <p class="note">Drag on the grid to draw. Drag the two dots to move the start and the end. <strong>Rough</strong> ground costs 5 to step on instead of 1, which is where the two searches disagree.</p>
+
+        <dl class="stats" aria-live="off">
+            <div><dt>Visited</dt><dd id="path-visited">—</dd></div>
+            <div><dt>Path</dt><dd id="path-length">—</dd></div>
+            <div><dt>Cost</dt><dd id="path-cost">—</dd></div>
+        </dl>
+
+        <div class="legend">
+            <span class="key"><i class="swatch wall"></i>wall</span>
+            <span class="key"><i class="swatch rough"></i>rough (cost 5)</span>
+            <span class="key"><i class="swatch visited"></i>visited</span>
+            <span class="key"><i class="swatch path"></i>path</span>
+        </div>
+
+        <details class="more">
+            <summary>How this works</summary>
+            <p><strong>BFS</strong> uses a queue and expands every cell at distance one before any cell at distance two, so its path always has the fewest steps. It ignores cost, so it walks straight through rough ground.</p>
+            <p><strong>Dijkstra</strong> uses a binary min-heap keyed on total cost and always expands the cheapest cell so far, so its path is the cheapest one, not necessarily the shortest. On open ground the two agree; draw a patch of rough ground across the direct route and they take different paths.</p>
+            <p>Both run to completion first and record the order they visited cells in, then the drawing replays that order. That keeps the result exact and the animation smooth.</p>
+        </details>
+
+    </section>
+
+    <footer class="closing">
+        <p>Built by <a href="https://ahmed-shady.beacon.host">Ahmed Shady</a>. The other project is a <a href="https://ahmed-records.beacon.host">student records system in C++</a>.</p>
+    </footer>
+
+</main>
+
+<script src="app.js"></script>
+<script src="sorting.js"></script>
+<script src="pathfinding.js"></script>
+</body>
+</html>

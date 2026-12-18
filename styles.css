@@ -1,0 +1,376 @@
+/* =========================================================================
+   Algorithms, drawn — styles
+   Same palette as the portfolio it belongs to: near-black page, one blue
+   accent, hairline dividers. No framework, nothing loaded from the internet.
+   ========================================================================= */
+
+@font-face {
+    font-family: "Aime";
+    src: url("assets/fonts/aime-400.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Melange Grotesk";
+    src: url("assets/fonts/melange-grotesk-350.woff2") format("woff2");
+    font-weight: 350;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Melange Grotesk";
+    src: url("assets/fonts/melange-grotesk-600.woff2") format("woff2");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --page: #07070a;
+    --panel: #0c0d12;
+    --ink: #f4f6fa;
+    --ink-soft: #9aa3b2;
+    --hairline: rgba(255, 255, 255, 0.10);
+    --blue: #3d7dff;
+    --blue-hover: #8fb2ff;
+    --blue-line: rgba(61, 125, 255, 0.45);
+    color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+    margin: 0;
+    overflow-x: clip;
+}
+
+body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: "Melange Grotesk", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    font-size: 15px;
+    font-weight: 350;
+    line-height: 25px;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+}
+
+.page {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 28px 20px 64px;
+}
+
+a { color: var(--blue); text-decoration: none; }
+a:hover, a:focus-visible { color: var(--blue-hover); text-decoration: underline; }
+
+/* ---- masthead ---------------------------------------------------------- */
+
+.eyebrow {
+    margin: 0 0 18px;
+    color: var(--ink-soft);
+    font-size: 13px;
+    letter-spacing: 0.02em;
+}
+
+.eyebrow a { color: var(--ink-soft); }
+.eyebrow a:hover { color: var(--blue-hover); }
+.eyebrow span { opacity: 0.5; }
+
+.title {
+    margin: 0;
+    font-family: "Aime", Georgia, serif;
+    font-weight: 400;
+    font-size: 34px;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+.lede {
+    margin: 12px 0 0;
+    max-width: 68ch;
+    color: var(--ink);
+    text-wrap: pretty;
+}
+
+/* ---- tabs -------------------------------------------------------------- */
+
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin: 32px 0 24px;
+    border-bottom: 1px solid var(--hairline);
+}
+
+.tab {
+    appearance: none;
+    margin-bottom: -1px;
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--ink-soft);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.tab:hover { color: var(--ink); }
+
+.tab[aria-selected="true"] {
+    color: var(--blue);
+    border-bottom-color: var(--blue);
+}
+
+.tab:focus-visible {
+    outline: 2px solid var(--blue-hover);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* ---- stage ------------------------------------------------------------- */
+
+.stage {
+    position: relative;
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    background: var(--panel);
+    overflow: hidden;
+}
+
+.stage canvas {
+    display: block;
+    width: 100%;
+    height: 300px;
+}
+
+.grid-stage canvas { height: 380px; touch-action: none; }
+
+/* ---- controls ---------------------------------------------------------- */
+
+.controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 16px 20px;
+    margin: 20px 0 4px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.field-label {
+    color: var(--ink-soft);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+select,
+input[type="range"] {
+    font: inherit;
+    color: var(--ink);
+}
+
+select {
+    min-height: 40px;
+    padding: 0 10px;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    background: var(--panel);
+    cursor: pointer;
+}
+
+select:focus-visible,
+input[type="range"]:focus-visible {
+    outline: 2px solid var(--blue-hover);
+    outline-offset: 2px;
+}
+
+input[type="range"] {
+    width: 150px;
+    accent-color: var(--blue);
+    cursor: pointer;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.16s ease, color 0.16s ease, transform 0.16s ease, background-color 0.16s ease;
+}
+
+.button:hover { border-color: var(--blue); color: var(--blue-hover); }
+.button:active { transform: scale(0.97); }
+.button:focus-visible { outline: 2px solid var(--blue-hover); outline-offset: 3px; }
+
+.button.primary {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.button.primary:hover {
+    background: rgba(61, 125, 255, 0.12);
+    color: var(--blue-hover);
+}
+
+.button[disabled] {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.segmented {
+    display: inline-flex;
+    padding: 3px;
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+    background: var(--panel);
+}
+
+.seg {
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink-soft);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.seg:hover { color: var(--ink); }
+
+.seg[aria-pressed="true"] {
+    background: rgba(61, 125, 255, 0.16);
+    color: var(--blue);
+}
+
+.seg:focus-visible { outline: 2px solid var(--blue-hover); outline-offset: 2px; }
+
+/* ---- text, stats, legend ----------------------------------------------- */
+
+.note {
+    margin: 16px 0 0;
+    color: var(--ink-soft);
+    max-width: 74ch;
+    text-wrap: pretty;
+}
+
+.note strong { color: var(--ink); font-weight: 600; }
+
+.stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 32px;
+    margin: 20px 0 0;
+    padding: 16px 0;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+}
+
+.stats div { display: flex; flex-direction: column; gap: 2px; }
+.stats dt { color: var(--ink-soft); font-size: 12px; text-transform: uppercase; letter-spacing: 0.02em; }
+.stats dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 14px;
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+.key { display: inline-flex; align-items: center; gap: 7px; }
+
+.swatch {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    background: rgba(244, 246, 250, 0.22);
+}
+
+.swatch.compare { background: #ffffff; }
+.swatch.write { background: var(--blue-hover); }
+.swatch.sorted, .swatch.path { background: var(--blue); }
+.swatch.visited { background: rgba(61, 125, 255, 0.28); }
+.swatch.wall { background: #262b36; }
+.swatch.rough { background: rgba(143, 178, 255, 0.22); }
+
+/* ---- details ----------------------------------------------------------- */
+
+.more {
+    margin-top: 26px;
+    border-top: 1px solid var(--hairline);
+    padding-top: 16px;
+}
+
+.more summary {
+    cursor: pointer;
+    color: var(--blue);
+    font-weight: 600;
+}
+
+.more summary:hover { color: var(--blue-hover); }
+
+.more p {
+    margin: 12px 0 0;
+    max-width: 74ch;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+}
+
+.more strong { color: var(--ink); }
+
+/* ---- closing ----------------------------------------------------------- */
+
+.closing {
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hairline);
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+.closing p { margin: 0; }
+
+/* ---- small screens ----------------------------------------------------- */
+
+@media (max-width: 560px) {
+    .page { padding: 20px 16px 48px; }
+    .title { font-size: 27px; }
+    .stage canvas { height: 240px; }
+    .grid-stage canvas { height: 300px; }
+    input[type="range"] { width: 100%; min-width: 140px; }
+    .field { flex: 1 1 140px; }
+    .buttons { width: 100%; }
+    .button { flex: 1 1 auto; }
+    .controls { gap: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+}
