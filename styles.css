@@ -357,6 +357,80 @@ input[type="range"] {
 
 .closing p { margin: 0; }
 
+/* The signature: one small line that says whose work this is, linking back to
+   the portfolio. Same shape on every project, in this page's own colours. */
+.closing-sign {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+}
+
+.closing-note {
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+
+.closing-note a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.closing-note a:hover,
+.closing-note a:focus-visible {
+    color: var(--blue-hover);
+    text-decoration: underline;
+}
+
+.signature {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 4px 0;
+    color: var(--ink-soft);
+    text-decoration: none;
+    opacity: 0.75;
+    transition: opacity 0.18s ease, color 0.18s ease;
+}
+
+.signature:hover,
+.signature:focus-visible {
+    color: var(--blue-hover);
+    opacity: 1;
+}
+
+.signature:focus-visible {
+    outline: 2px solid var(--blue-hover);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.signature-mark {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.signature-text {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+
+.signature-role {
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    opacity: 0.72;
+}
+
 /* ---- small screens ----------------------------------------------------- */
 
 @media (max-width: 560px) {
